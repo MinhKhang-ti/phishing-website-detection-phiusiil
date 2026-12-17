@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw & processed datasets (download reproducibly via src/download_data.py)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/
+
+# Saved models
+models/*.pkl
+models/*.joblib
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,116 @@
+{
+  "raw_rows": 235795,
+  "conflicting_normalized_urls": 43,
+  "conflicting_rows_removed": 86,
+  "same_class_duplicates_removed": 3962,
+  "clean_rows": 231747,
+  "clean_unique_etld1": 170371,
+  "dropped_columns_raw": [
+    "FILENAME",
+    "URL",
+    "Domain",
+    "TLD",
+    "Title",
+    "label"
+  ],
+  "numeric_candidate_features": 50,
+  "skewed_cols_count": 23,
+  "regular_cont_cols_count": 8,
+  "binary_cols_count": 19,
+  "skewed_cols": [
+    "URLLength",
+    "DomainLength",
+    "TLDLength",
+    "NoOfSubDomain",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "LineOfCode",
+    "LargestLineLength",
+    "NoOfPopup",
+    "NoOfiFrame",
+    "NoOfImage",
+    "NoOfCSS",
+    "NoOfJS",
+    "NoOfSelfRef",
+    "NoOfEmptyRef",
+    "NoOfExternalRef"
+  ],
+  "regular_cont_cols": [
+    "URLSimilarityIndex",
+    "CharContinuationRate",
+    "TLDLegitimateProb",
+    "URLCharProb",
+    "LetterRatioInURL",
+    "SpacialCharRatioInURL",
+    "DomainTitleMatchScore",
+    "URLTitleMatchScore"
+  ],
+  "binary_cols": [
+    "IsDomainIP",
+    "HasObfuscation",
+    "IsHTTPS",
+    "HasTitle",
+    "HasFavicon",
+    "Robots",
+    "IsResponsive",
+    "NoOfURLRedirect",
+    "NoOfSelfRedirect",
+    "HasDescription",
+    "HasExternalFormSubmit",
+    "HasSocialNet",
+    "HasSubmitButton",
+    "HasHiddenFields",
+    "HasPasswordField",
+    "Bank",
+    "Pay",
+    "Crypto",
+    "HasCopyrightInfo"
+  ],
+  "splits": {
+    "train": {
+      "rows": 165529,
+      "phishing_target1": 69241,
+      "legitimate_target0": 96288,
+      "phishing_pct": 41.83,
+      "unique_etld1": 121702
+    },
+    "val": {
+      "rows": 33108,
+      "phishing_target1": 13849,
+      "legitimate_target0": 19259,
+      "phishing_pct": 41.83,
+      "unique_etld1": 24338
+    },
+    "test": {
+      "rows": 33110,
+      "phishing_target1": 13850,
+      "legitimate_target0": 19260,
+      "phishing_pct": 41.83,
+      "unique_etld1": 24331
+    }
+  },
+  "overlap_etld1_train_val": 0,
+  "overlap_etld1_train_test": 0,
+  "overlap_etld1_val_test": 0,
+  "transformed_shapes": {
+    "train": [
+      165529,
+      50
+    ],
+    "val": [
+      33108,
+      50
+    ],
+    "test": [
+      33110,
+      50
+    ]
+  }
+}

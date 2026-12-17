@@ -1,0 +1,94 @@
+{
+  "rows": 235795,
+  "cols": 56,
+  "label_counts": {
+    "1": 134850,
+    "0": 100945
+  },
+  "exact_duplicates": 0,
+  "raw_url_duplicates": 425,
+  "normalized_url_duplicates": 4005,
+  "normalized_url_label_conflicts": 43,
+  "raw_domain_unique": 220086,
+  "normalized_domain_unique": 219096,
+  "approx_etld1_unique": 170411,
+  "normalized_domain_both_classes": 58,
+  "approx_etld1_both_classes": 270,
+  "top_auc_features": [
+    {
+      "feature": "URLSimilarityIndex",
+      "corr": 0.8603580349950318,
+      "single_auc": 0.9961067908266878
+    },
+    {
+      "feature": "LineOfCode",
+      "corr": 0.27225690388519086,
+      "single_auc": 0.9902547246283098
+    },
+    {
+      "feature": "NoOfExternalRef",
+      "corr": 0.2586267998255837,
+      "single_auc": 0.9880213473957713
+    },
+    {
+      "feature": "NoOfImage",
+      "corr": 0.27465767711049066,
+      "single_auc": 0.9796345449113589
+    },
+    {
+      "feature": "NoOfSelfRef",
+      "corr": 0.31621093459414223,
+      "single_auc": 0.9724564542125486
+    },
+    {
+      "feature": "NoOfJS",
+      "corr": 0.3735000743129801,
+      "single_auc": 0.9708228801783104
+    },
+    {
+      "feature": "NoOfCSS",
+      "corr": 0.0681089960776208,
+      "single_auc": 0.9575963584614823
+    },
+    {
+      "feature": "HasSocialNet",
+      "corr": 0.7842545048611239,
+      "single_auc": 0.8947473762635347
+    },
+    {
+      "feature": "HasCopyrightInfo",
+      "corr": 0.7433575121575806,
+      "single_auc": 0.8754503146966763
+    },
+    {
+      "feature": "HasDescription",
+      "corr": 0.6902317838721079,
+      "single_auc": 0.8462353167094501
+    },
+    {
+      "feature": "NoOfOtherSpecialCharsInURL",
+      "corr": -0.3588907898975661,
+      "single_auc": 0.8237829830313401
+    },
+    {
+      "feature": "LargestLineLength",
+      "corr": -0.04111056192119678,
+      "single_auc": 0.8163423052230577
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "corr": -0.5335367395645955,
+      "single_auc": 0.8075737908577072
+    },
+    {
+      "feature": "DomainTitleMatchScore",
+      "corr": 0.5849045815469718,
+      "single_auc": 0.7922859897219331
+    },
+    {
+      "feature": "HasSubmitButton",
+      "corr": 0.5785609362364211,
+      "single_auc": 0.7879923727082371
+    }
+  ]
+}

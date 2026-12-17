@@ -1,0 +1,725 @@
+{
+  "test_rows": 33110,
+  "test_unique_etld1": 24331,
+  "track_a_clean_core_46": {
+    "DummyClassifier": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.5817,
+        "precision_phish": 0.0,
+        "recall_phish": 0.0,
+        "f1_phish": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4183,
+        "tn": 19260,
+        "fp": 0,
+        "fn": 13850,
+        "tp": 0
+      }
+    },
+    "LogisticRegression": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9983,
+        "precision_phish": 0.9988,
+        "recall_phish": 0.9971,
+        "f1_phish": 0.998,
+        "roc_auc": 0.9999,
+        "pr_auc": 0.9999,
+        "tn": 19244,
+        "fp": 16,
+        "fn": 40,
+        "tp": 13810
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.48,
+        "accuracy": 0.9983,
+        "precision_phish": 0.9986,
+        "recall_phish": 0.9973,
+        "f1_phish": 0.998,
+        "roc_auc": 0.9999,
+        "pr_auc": 0.9999,
+        "tn": 19241,
+        "fp": 19,
+        "fn": 37,
+        "tp": 13813
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.9,
+        "accuracy": 0.9965,
+        "precision_phish": 0.9999,
+        "recall_phish": 0.9918,
+        "f1_phish": 0.9958,
+        "roc_auc": 0.9999,
+        "pr_auc": 0.9999,
+        "tn": 19259,
+        "fp": 1,
+        "fn": 114,
+        "tp": 13736
+      }
+    },
+    "DecisionTree": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9958,
+        "precision_phish": 0.9948,
+        "recall_phish": 0.9951,
+        "f1_phish": 0.9949,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9991,
+        "tn": 19188,
+        "fp": 72,
+        "fn": 68,
+        "tp": 13782
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.46,
+        "accuracy": 0.9956,
+        "precision_phish": 0.9944,
+        "recall_phish": 0.9951,
+        "f1_phish": 0.9948,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9991,
+        "tn": 19183,
+        "fp": 77,
+        "fn": 68,
+        "tp": 13782
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.9,
+        "accuracy": 0.9949,
+        "precision_phish": 0.9985,
+        "recall_phish": 0.9892,
+        "f1_phish": 0.9939,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9991,
+        "tn": 19240,
+        "fp": 20,
+        "fn": 149,
+        "tp": 13701
+      }
+    },
+    "RandomForest": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9986,
+        "precision_phish": 0.9996,
+        "recall_phish": 0.9971,
+        "f1_phish": 0.9984,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19255,
+        "fp": 5,
+        "fn": 40,
+        "tp": 13810
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.5,
+        "accuracy": 0.9986,
+        "precision_phish": 0.9996,
+        "recall_phish": 0.9971,
+        "f1_phish": 0.9984,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19255,
+        "fp": 5,
+        "fn": 40,
+        "tp": 13810
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.9,
+        "accuracy": 0.9923,
+        "precision_phish": 1.0,
+        "recall_phish": 0.9815,
+        "f1_phish": 0.9907,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19260,
+        "fp": 0,
+        "fn": 256,
+        "tp": 13594
+      }
+    },
+    "HistGradientBoosting": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9993,
+        "precision_phish": 0.9998,
+        "recall_phish": 0.9985,
+        "f1_phish": 0.9991,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19257,
+        "fp": 3,
+        "fn": 21,
+        "tp": 13829
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.44,
+        "accuracy": 0.9992,
+        "precision_phish": 0.9996,
+        "recall_phish": 0.9986,
+        "f1_phish": 0.9991,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19255,
+        "fp": 5,
+        "fn": 20,
+        "tp": 13830
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.9,
+        "accuracy": 0.9986,
+        "precision_phish": 1.0,
+        "recall_phish": 0.9968,
+        "f1_phish": 0.9984,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "tn": 19260,
+        "fp": 0,
+        "fn": 45,
+        "tp": 13805
+      }
+    }
+  },
+  "track_b_url_only_19": {
+    "DummyClassifier": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.5817,
+        "precision_phish": 0.0,
+        "recall_phish": 0.0,
+        "f1_phish": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4183,
+        "tn": 19260,
+        "fp": 0,
+        "fn": 13850,
+        "tp": 0
+      }
+    },
+    "LogisticRegression": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.961,
+        "precision_phish": 0.972,
+        "recall_phish": 0.9336,
+        "f1_phish": 0.9524,
+        "roc_auc": 0.9794,
+        "pr_auc": 0.982,
+        "tn": 18888,
+        "fp": 372,
+        "fn": 920,
+        "tp": 12930
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.42,
+        "accuracy": 0.9619,
+        "precision_phish": 0.9646,
+        "recall_phish": 0.9435,
+        "f1_phish": 0.9539,
+        "roc_auc": 0.9794,
+        "pr_auc": 0.982,
+        "tn": 18780,
+        "fp": 480,
+        "fn": 783,
+        "tp": 13067
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.26,
+        "accuracy": 0.9492,
+        "precision_phish": 0.9213,
+        "recall_phish": 0.9606,
+        "f1_phish": 0.9405,
+        "roc_auc": 0.9794,
+        "pr_auc": 0.982,
+        "tn": 18123,
+        "fp": 1137,
+        "fn": 545,
+        "tp": 13305
+      }
+    },
+    "DecisionTree": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9869,
+        "precision_phish": 0.9831,
+        "recall_phish": 0.9855,
+        "f1_phish": 0.9843,
+        "roc_auc": 0.9969,
+        "pr_auc": 0.9958,
+        "tn": 19026,
+        "fp": 234,
+        "fn": 201,
+        "tp": 13649
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.5,
+        "accuracy": 0.9869,
+        "precision_phish": 0.9831,
+        "recall_phish": 0.9855,
+        "f1_phish": 0.9843,
+        "roc_auc": 0.9969,
+        "pr_auc": 0.9958,
+        "tn": 19026,
+        "fp": 234,
+        "fn": 201,
+        "tp": 13649
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.88,
+        "accuracy": 0.952,
+        "precision_phish": 0.9956,
+        "recall_phish": 0.8892,
+        "f1_phish": 0.9394,
+        "roc_auc": 0.9969,
+        "pr_auc": 0.9958,
+        "tn": 19206,
+        "fp": 54,
+        "fn": 1535,
+        "tp": 12315
+      }
+    },
+    "RandomForest": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9955,
+        "precision_phish": 0.9943,
+        "recall_phish": 0.995,
+        "f1_phish": 0.9947,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9993,
+        "tn": 19181,
+        "fp": 79,
+        "fn": 69,
+        "tp": 13781
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.48,
+        "accuracy": 0.9953,
+        "precision_phish": 0.9936,
+        "recall_phish": 0.9953,
+        "f1_phish": 0.9944,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9993,
+        "tn": 19171,
+        "fp": 89,
+        "fn": 65,
+        "tp": 13785
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.78,
+        "accuracy": 0.9861,
+        "precision_phish": 0.9993,
+        "recall_phish": 0.9675,
+        "f1_phish": 0.9831,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9993,
+        "tn": 19250,
+        "fp": 10,
+        "fn": 450,
+        "tp": 13400
+      }
+    },
+    "HistGradientBoosting": {
+      "test_at_05": {
+        "threshold": 0.5,
+        "accuracy": 0.9977,
+        "precision_phish": 0.9985,
+        "recall_phish": 0.996,
+        "f1_phish": 0.9973,
+        "roc_auc": 0.9993,
+        "pr_auc": 0.9994,
+        "tn": 19239,
+        "fp": 21,
+        "fn": 55,
+        "tp": 13795
+      },
+      "test_at_val_best_f1": {
+        "threshold": 0.38,
+        "accuracy": 0.9976,
+        "precision_phish": 0.9977,
+        "recall_phish": 0.9965,
+        "f1_phish": 0.9971,
+        "roc_auc": 0.9993,
+        "pr_auc": 0.9994,
+        "tn": 19228,
+        "fp": 32,
+        "fn": 49,
+        "tp": 13801
+      },
+      "test_at_val_high_recall_96": {
+        "threshold": 0.9,
+        "accuracy": 0.9956,
+        "precision_phish": 0.9999,
+        "recall_phish": 0.9897,
+        "f1_phish": 0.9947,
+        "roc_auc": 0.9993,
+        "pr_auc": 0.9994,
+        "tn": 19258,
+        "fp": 2,
+        "fn": 143,
+        "tp": 13707
+      }
+    }
+  },
+  "track_b_hgb_permutation_importance": [
+    {
+      "feature": "LetterRatioInURL",
+      "importance_mean": 0.3484129617942658,
+      "importance_std": 0.0024366059471679644
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "importance_mean": 0.11490939923641355,
+      "importance_std": 0.001014037368204187
+    },
+    {
+      "feature": "DomainLength",
+      "importance_mean": 0.11459656376956946,
+      "importance_std": 0.001691940358068426
+    },
+    {
+      "feature": "URLLength",
+      "importance_mean": 0.04475074668450263,
+      "importance_std": 0.00019967872620304294
+    },
+    {
+      "feature": "NoOfDegitsInURL",
+      "importance_mean": 0.006629404793539862,
+      "importance_std": 0.00012829226558083126
+    },
+    {
+      "feature": "DegitRatioInURL",
+      "importance_mean": 0.004103950775630661,
+      "importance_std": 8.231493126482316e-05
+    },
+    {
+      "feature": "NoOfSubDomain",
+      "importance_mean": 0.0037896767482912485,
+      "importance_std": 8.799115044366994e-05
+    },
+    {
+      "feature": "NoOfOtherSpecialCharsInURL",
+      "importance_mean": 0.0006134828736209963,
+      "importance_std": 3.430437663087436e-05
+    },
+    {
+      "feature": "TLDLegitimateProb",
+      "importance_mean": 0.00024404480085549185,
+      "importance_std": 4.195846805412932e-05
+    },
+    {
+      "feature": "CharContinuationRate",
+      "importance_mean": 9.834812089732914e-05,
+      "importance_std": 2.7365595883526356e-05
+    },
+    {
+      "feature": "URLCharProb",
+      "importance_mean": 1.5943862338962945e-05,
+      "importance_std": 2.3975468393733887e-05
+    },
+    {
+      "feature": "TLDLength",
+      "importance_mean": 1.5876295210048852e-05,
+      "importance_std": 2.0260644807528145e-05
+    },
+    {
+      "feature": "IsDomainIP",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "HasObfuscation",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "NoOfObfuscatedChar",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "ObfuscationRatio",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "NoOfEqualsInURL",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "NoOfAmpersandInURL",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "NoOfQMarkInURL",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    }
+  ],
+  "track_b_error_analysis": {
+    "HGB_TP": {
+      "count": 13801,
+      "pct_https_www": 1.75,
+      "pct_has_path": 16.53,
+      "pct_live_loc102": 31.0,
+      "median_url_len": 30.0,
+      "median_char_cont": 0.7778,
+      "median_special_ratio": 0.086,
+      "top_etld1": {
+        "web.app": 5605,
+        "oraclecloud.com": 65,
+        "free.fr": 55,
+        "ic0.app": 49,
+        "cloudfunctions.net": 47
+      }
+    },
+    "HGB_FN_missed_phish": {
+      "count": 49,
+      "pct_https_www": 87.76,
+      "pct_has_path": 0.0,
+      "pct_live_loc102": 6.12,
+      "median_url_len": 26.0,
+      "median_char_cont": 1.0,
+      "median_special_ratio": 0.045,
+      "top_etld1": {
+        "steamncommurity.ru": 1,
+        "donkertalsu.com": 1,
+        "parcel-dispatch-dhl.com": 1,
+        "openocean-finance.com": 1,
+        "niktell.com": 1
+      }
+    },
+    "HGB_TN": {
+      "count": 19228,
+      "pct_https_www": 100.0,
+      "pct_has_path": 0.0,
+      "pct_live_loc102": 100.0,
+      "median_url_len": 26.0,
+      "median_char_cont": 1.0,
+      "median_special_ratio": 0.042,
+      "top_etld1": {
+        "lg.jp": 90,
+        "govt.nz": 88,
+        "nhs.uk": 58,
+        "cam.ac.uk": 52,
+        "edu.ar": 46
+      }
+    },
+    "HGB_FP_false_alarm": {
+      "count": 32,
+      "pct_https_www": 100.0,
+      "pct_has_path": 0.0,
+      "pct_live_loc102": 100.0,
+      "median_url_len": 27.0,
+      "median_char_cont": 0.7599,
+      "median_special_ratio": 0.059,
+      "top_etld1": {
+        "u-szeged.hu": 2,
+        "56.com": 1,
+        "78s.ch": 1,
+        "apsny.ge": 1,
+        "univ-amu.fr": 1
+      }
+    },
+    "RF_FN_missed_phish": {
+      "count": 65,
+      "pct_https_www": 69.23,
+      "pct_has_path": 0.0,
+      "pct_live_loc102": 6.15,
+      "median_url_len": 26.0,
+      "median_char_cont": 1.0,
+      "median_special_ratio": 0.045,
+      "top_etld1": {
+        "repeta.com.au": 2,
+        "d-dns.co": 2,
+        "steamncommurity.ru": 1,
+        "donkertalsu.com": 1,
+        "parcel-dispatch-dhl.com": 1
+      }
+    },
+    "RF_FP_false_alarm": {
+      "count": 89,
+      "pct_https_www": 100.0,
+      "pct_has_path": 0.0,
+      "pct_live_loc102": 100.0,
+      "median_url_len": 28.0,
+      "median_char_cont": 0.7419,
+      "median_special_ratio": 0.068,
+      "top_etld1": {
+        "u-szeged.hu": 2,
+        "gob.mx": 2,
+        "art-it.asia": 1,
+        "gov.bd": 1,
+        "article2seorank.space": 1
+      }
+    },
+    "HGB_FN_examples": [
+      {
+        "URL": "https://www.steamncommurity.ru",
+        "etld1": "steamncommurity.ru",
+        "URLLength": 29,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.06172822,
+        "LineOfCode": 2,
+        "prob_hgb": 0.0013238336188756891
+      },
+      {
+        "URL": "https://www.donkertalsu.com",
+        "etld1": "donkertalsu.com",
+        "URLLength": 26,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.061528644,
+        "LineOfCode": 27,
+        "prob_hgb": 0.0009147896885666408
+      },
+      {
+        "URL": "https://www.parcel-dispatch-dhl.com/",
+        "etld1": "parcel-dispatch-dhl.com",
+        "URLLength": 35,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 0.473684211,
+        "URLCharProb": 0.055742642,
+        "LineOfCode": 11,
+        "prob_hgb": 0.21323275394238178
+      },
+      {
+        "URL": "https://www.openocean-finance.com/",
+        "etld1": "openocean-finance.com",
+        "URLLength": 33,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 0.588235294,
+        "URLCharProb": 0.071173709,
+        "LineOfCode": 3,
+        "prob_hgb": 0.06862675099823105
+      },
+      {
+        "URL": "https://www.niktell.com",
+        "etld1": "niktell.com",
+        "URLLength": 22,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.06026538,
+        "LineOfCode": 3,
+        "prob_hgb": 0.0007898866901009029
+      },
+      {
+        "URL": "https://www.xn--ingenieurbro-brasnic-yec.de",
+        "etld1": "xn--ingenieurbro-brasnic-yec.de",
+        "URLLength": 42,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 0.5,
+        "URLCharProb": 0.056533403,
+        "LineOfCode": 43,
+        "prob_hgb": 0.08374246879775062
+      },
+      {
+        "URL": "https://www.lazarovs.ga",
+        "etld1": "lazarovs.ga",
+        "URLLength": 22,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.052234157,
+        "LineOfCode": 2,
+        "prob_hgb": 0.03721843391192136
+      },
+      {
+        "URL": "https://www.brandlysms.com",
+        "etld1": "brandlysms.com",
+        "URLLength": 25,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.054896112,
+        "LineOfCode": 2,
+        "prob_hgb": 0.0012432415089042696
+      }
+    ],
+    "HGB_FP_examples": [
+      {
+        "URL": "https://www.56.com",
+        "etld1": "56.com",
+        "URLLength": 17,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.04417043,
+        "LineOfCode": 2726,
+        "prob_hgb": 0.4873853729263487
+      },
+      {
+        "URL": "https://www.78s.ch",
+        "etld1": "78s.ch",
+        "URLLength": 17,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.032472181,
+        "LineOfCode": 384,
+        "prob_hgb": 0.6477308323547013
+      },
+      {
+        "URL": "https://www.apsny.ge",
+        "etld1": "apsny.ge",
+        "URLLength": 19,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.043581734,
+        "LineOfCode": 438,
+        "prob_hgb": 0.3872976244108925
+      },
+      {
+        "URL": "https://www.i2m.univ-amu.fr",
+        "etld1": "univ-amu.fr",
+        "URLLength": 26,
+        "NoOfSubDomain": 2,
+        "CharContinuationRate": 0.5,
+        "URLCharProb": 0.04369271,
+        "LineOfCode": 2353,
+        "prob_hgb": 0.5908194580046783
+      },
+      {
+        "URL": "https://www.publicatio.bibl.u-szeged.hu",
+        "etld1": "u-szeged.hu",
+        "URLLength": 38,
+        "NoOfSubDomain": 3,
+        "CharContinuationRate": 0.458333333,
+        "URLCharProb": 0.04846864,
+        "LineOfCode": 300,
+        "prob_hgb": 0.6909579953982375
+      },
+      {
+        "URL": "https://www.correiodosmunicipios-al.com.br",
+        "etld1": "correiodosmunicipios-al.com.br",
+        "URLLength": 41,
+        "NoOfSubDomain": 2,
+        "CharContinuationRate": 0.777777778,
+        "URLCharProb": 0.066294874,
+        "LineOfCode": 1134,
+        "prob_hgb": 0.4735716178775178
+      },
+      {
+        "URL": "https://www.o-2.jp",
+        "etld1": "o-2.jp",
+        "URLLength": 17,
+        "NoOfSubDomain": 1,
+        "CharContinuationRate": 1.0,
+        "URLCharProb": 0.03673068,
+        "LineOfCode": 837,
+        "prob_hgb": 0.7117552335511368
+      },
+      {
+        "URL": "https://www.cp.eng.chula.ac.th",
+        "etld1": "ac.th",
+        "URLLength": 29,
+        "NoOfSubDomain": 4,
+        "CharContinuationRate": 0.4,
+        "URLCharProb": 0.056574893,
+        "LineOfCode": 922,
+        "prob_hgb": 0.4394389044772539
+      }
+    ]
+  }
+}
