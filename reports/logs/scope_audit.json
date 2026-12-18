@@ -1,0 +1,90 @@
+{
+  "prior_cohort": {
+    "Bản cũ": {
+      "low": [
+        429,
+        0
+      ],
+      "high": [
+        35,
+        0
+      ],
+      "review": [
+        518,
+        0
+      ]
+    },
+    "Thử nghiệm 2026": {
+      "low": [
+        702,
+        0
+      ],
+      "high": [
+        14,
+        0
+      ],
+      "review": [
+        266,
+        0
+      ]
+    },
+    "Trang chủ tách riêng": {
+      "low": [
+        976,
+        0
+      ],
+      "high": [
+        0,
+        0
+      ],
+      "review": [
+        6,
+        0
+      ]
+    }
+  },
+  "observed_homepages": {
+    "Bản cũ": {
+      "low": [
+        135,
+        0
+      ],
+      "high": [
+        16,
+        1
+      ],
+      "review": [
+        172,
+        7
+      ]
+    },
+    "Thử nghiệm 2026": {
+      "low": [
+        227,
+        3
+      ],
+      "high": [
+        4,
+        1
+      ],
+      "review": [
+        92,
+        4
+      ]
+    },
+    "Trang chủ tách riêng": {
+      "low": [
+        320,
+        7
+      ],
+      "high": [
+        0,
+        0
+      ],
+      "review": [
+        3,
+        1
+      ]
+    }
+  }
+}

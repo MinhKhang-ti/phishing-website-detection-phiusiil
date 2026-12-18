@@ -1,0 +1,17 @@
+{
+  "name": "phishlens-demo",
+  "private": true,
+  "scripts": {
+    "build": "node build-fonts.mjs && tailwindcss -i style.css -o public/app.css --content ./public/index.html,./app.js --minify && esbuild app.js --bundle --minify --outfile=public/app.js",
+    "test": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "lucide": "0.468.0",
+    "playwright-core": "1.55.0",
+    "esbuild": "0.25.12",
+    "@fontsource-variable/inter": "5.2.8",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.0"
+  }
+}

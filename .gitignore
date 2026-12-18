@@ -23,3 +23,11 @@ models/*.joblib
 Thumbs.db
 .vscode/
 .idea/
+web/node_modules/
+web/public/app.css
+web/public/app.js
+web/public/fonts/
+data/demo/
+models/demo*.npz
+PhishLens-demo.zip
+PhishLens-final.zip

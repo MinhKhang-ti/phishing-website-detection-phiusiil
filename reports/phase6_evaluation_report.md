@@ -27,7 +27,7 @@
 | `RandomForest` | `0.48` | `0.9953` | `0.9936` | `0.9953` | `0.9944` | `0.9992` | `0.9993` | `89` | `65` |
 | **`HistGradientBoosting`** | `0.38` | **`0.9976`** | **`0.9977`** | **`0.9965`** | **`0.9971`** | **`0.9993`** | **`0.9994`** | **`32`** | **`49`** |
 
-*(Ghi chú: Toàn bộ kết quả Test khớp rất sát với Validation ở Phase 5, chứng tỏ không bị overfitting vào tập `eTLD+1` huấn luyện.)*
+Kết quả kiểm thử gần với validation trên cùng nguồn PhiUSIIL. Điều này chưa loại trừ quá khớp hoặc thiên lệch thu thập.
 
 ---
 
@@ -48,14 +48,14 @@ Phân tích `32` ca **False Positive (FP)** và `49` ca **False Negative (FN)** 
 ### A. False Negatives (`49` trang Phishing bị bỏ sót thành Legitimate)
 * **Dấu hiệu định lượng:** Trong số `13,801` trang Phishing bắt đúng (`TP`), chỉ có **`1.75%`** bắt đầu bằng `https://www.` và `16.53%` có path con. Ngược lại, trong **`49` ca Phishing bị bỏ sót (`FN`)**, có tới **`87.76%` (`43/49`) bắt đầu bằng `https://www.` và `0.0%` có path con**! (Với `RandomForest`, con số này cũng là `69.23%` bắt đầu bằng `https://www.` và `0.0%` có path!).
 * **Ví dụ thực tế bị bỏ sót:**
-  * `https://www.steamncommurity.ru` (giả mạo Steam, `prob_hgb = 0.0013`)
+  * `https://www.steamncommurity.ru` (`prob_hgb = 0.0013`)
   * `https://www.donkertalsu.com` (`prob_hgb = 0.0009`)
-  * `https://www.parcel-dispatch-dhl.com/` (giả mạo DHL, `prob_hgb = 0.2132`)
+  * `https://www.parcel-dispatch-dhl.com/` (`prob_hgb = 0.2132`)
   * `https://www.openocean-finance.com/` (`prob_hgb = 0.0686`)
   * `https://www.xn--ingenieurbro-brasnic-yec.de` (Punycode IDN, `prob_hgb = 0.0837`)
-* **Nguyên nhân gốc rễ:** Vì **100% mẫu Legitimate trong dataset gốc đều có dạng `https://www.<tên_miền>` (không path)**, mô hình đã học ngầm dấu hiệu tỷ lệ chữ/ký tự đặc biệt đặc trưng của trang chủ `https://www.`. Khi kẻ tấn công dựng trang phishing ngay trên trang chủ `https://www.<domain-giả-mạo>` (typosquatting hoặc punycode, không có path dài), mô hình chỉ dựa vào các đặc trưng số bề mặt URL rất dễ bị đánh lừa.
+* **Giới hạn diễn giải.** 43/49 ca bỏ sót có cùng định dạng trang chủ với lớp hợp lệ. Chỉ dựa vào chuỗi địa chỉ và nhãn lưu trữ không thể xác định kỹ thuật giả mạo của từng mẫu.
 
 ### B. False Positives (`32` trang Legitimate bị báo nhầm thành Phishing)
-* **Đặc điểm chung:** 100% đều là trang chủ `https://www.` hợp pháp nhưng có cấu trúc từ vựng tên miền "lạ" so với số đông (chứa chữ số, dấu gạch ngang `-`, hoặc nhiều tầng subdomain học thuật/chính phủ):
+* Cả 32 mẫu báo nhầm có định dạng trang chủ HTTPS với www. Dưới đây là một số ví dụ có chữ số, dấu gạch ngang hoặc tên miền phụ.
   * Tên miền ngắn chứa số: `https://www.56.com` (`prob = 0.4874`), `https://www.78s.ch` (`prob = 0.6477`), `https://www.o-2.jp` (`prob = 0.7118`).
   * Subdomain nhiều tầng hoặc có gạch ngang: `https://www.publicatio.bibl.u-szeged.hu` (`NoOfSubDomain = 3`, `prob = 0.6910`), `https://www.i2m.univ-amu.fr` (`prob = 0.5908`), `https://www.cp.eng.chula.ac.th` (`NoOfSubDomain = 4`, `prob = 0.4394`).

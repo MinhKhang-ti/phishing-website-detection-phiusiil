@@ -255,8 +255,8 @@ def main() -> None:
 
     manifest = {
         "dropped_features": {
-            "URLSimilarityIndex": "Target leakage: 100.0% of Legitimate rows equal 100.0 (single AUC > 0.996).",
-            "IsHTTPS": "Collection bias & extractor artifact: 100.0% Legitimate URLs are https://www. and 493 http:// phishing URLs misflagged due to query string https://.",
+            "URLSimilarityIndex": "Possible leakage. All legitimate records score 100. The reference list was not verified.",
+            "IsHTTPS": "Collection bias and 493 HTTP records flagged as HTTPS. A literal https:// occurs in the query of 305 of them.",
             "NoOfLettersInURL": "High multicollinearity with URLLength (|r|=0.956); LetterRatioInURL already retained.",
             "URLTitleMatchScore": "High multicollinearity with DomainTitleMatchScore (|r|=0.961).",
         },

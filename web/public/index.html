@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10224a">
+  <title>PhishLens · Kiểm tra đường dẫn</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="bg-white border-b border-slate-200">
+  <div class="wrap top">
+    <a href="#scan" class="brand"><img src="/icon.svg" alt="" width="34" height="37">Phish<span>Lens</span></a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#scan"><i data-lucide="scan-line"></i>Kiểm tra URL</a>
+      <a href="#history"><i data-lucide="history"></i>Lịch sử</a>
+      <a href="#study"><i data-lucide="chart-no-axes-combined"></i>Thực nghiệm</a>
+    </nav>
+    <div class="flex items-center gap-4 ml-auto"><span id="status" class="status">Đang kết nối</span>
+    <button class="help" aria-label="Hướng dẫn" id="help"><i data-lucide="circle-help"></i></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="failure" role="alert" hidden></div>
+  <section id="scan">
+    <div class="hero">
+      <img src="/shield.svg" alt="" class="art">
+      <div class="hero-body">
+        <h1>Kiểm tra đường dẫn</h1>
+        <p>Đánh giá riêng tên miền và đường dẫn, không truy cập trang đích.</p>
+        <form id="check" novalidate>
+          <div class="field">
+            <i data-lucide="link-2"></i>
+            <textarea id="url" rows="1" autocomplete="off" autocapitalize="none" inputmode="url" enterkeyhint="go" spellcheck="false"
+             aria-label="Đường dẫn cần kiểm tra" placeholder="Dán đường dẫn cần kiểm tra…" aria-describedby="error normalized"></textarea>
+            <button type="button" id="wipe" class="icon" hidden aria-label="Xóa nội dung"><i data-lucide="x"></i></button>
+            <button type="button" id="paste" class="icon" aria-label="Dán từ bộ nhớ tạm" title="Dán từ bộ nhớ tạm"><i data-lucide="clipboard"></i></button>
+          </div>
+          <button class="primary" id="submit" disabled><i data-lucide="scan-line"></i><span>Phân tích</span></button>
+        </form>
+        <div id="error" role="alert" hidden></div>
+        <div id="normalized" class="mt-2 text-sm text-blue-100" role="status" hidden>Đường dẫn được chấm riêng. Trình duyệt chỉ gửi địa chỉ gốc và các số đếm đến máy chủ cục bộ.</div>
+        <div class="examples">
+          <span>Thử mẫu</span>
+          <button disabled><i data-lucide="globe"></i>Trang chủ</button>
+          <button disabled><i data-lucide="git-branch"></i>Đường dẫn con</button>
+          <button disabled><i data-lucide="shield-alert"></i>URL đáng ngờ</button>
+        </div>
+      </div>
+    </div>
+    <section id="output" hidden>
+      <div class="result-title">
+        <h2 id="heading" tabindex="-1">Kết quả phân tích</h2>
+        <span id="sample" class="badge">Ví dụ</span>
+        <span class="host"><i data-lucide="globe"></i><bdi id="domain"></bdi></span>
+        <button class="action ml-auto" id="download"><i data-lucide="download"></i>Tải kết quả</button>
+      </div>
+      <article id="path-panel" class="card mb-5" hidden>
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h3><i data-lucide="route"></i>Đường dẫn và tham số</h3>
+          <div class="flex items-center gap-3"><strong id="path-score"></strong><span id="path-verdict"></span></div>
+        </div>
+        <p id="path-advice"></p>
+        <button id="path-detail" class="action mt-2">Cách tính điểm đường dẫn<i data-lucide="chevron-right"></i></button>
+      </article>
+      <div class="results">
+        <article class="card risk">
+          <h3><i data-lucide="gauge"></i>Rủi ro tên miền</h3>
+          <div class="summary" aria-live="polite">
+            <div class="meter">
+              <svg viewBox="0 0 180 150" aria-hidden="true">
+                <path d="M32 133 A74 74 0 1 1 148 133" pathLength="100" stroke="#e8eef5"/>
+                <path d="M32 133 A74 74 0 1 1 148 133" pathLength="100" id="arc"/>
+              </svg>
+              <strong id="score"></strong><small id="score-label">Tên miền</small>
+            </div>
+            <div class="flex-1">
+              <div class="verdict"><i id="verdict-icon" data-lucide="shield-check"></i><span id="verdict"></span></div>
+              <p id="advice"></p>
+            </div>
+          </div>
+          <div class="rule">
+            <span id="consensus"></span>
+            <button class="action" id="reason">Xem lý do<i data-lucide="chevron-right"></i></button>
+          </div>
+          <button id="preview" class="action mt-3" hidden>So sánh với bản thử nghiệm 2026<i data-lucide="arrow-up-right"></i></button>
+        </article>
+        <article class="card">
+          <div class="flex items-center justify-between gap-2">
+            <h3><i data-lucide="list-filter"></i>Đặc trưng URL</h3>
+            <button class="action" id="features">Xem đặc trưng<i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div id="facts"></div>
+        </article>
+      </div>
+      <article class="card reference">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <h3><i data-lucide="layers"></i>Hồ sơ tương tự</h3>
+          <button class="action" id="matching"><i data-lucide="info"></i>Cách đối chiếu</button>
+        </div>
+        <p id="match-info"></p>
+        <div class="overflow-x-auto"><table><thead><tr><th>Hồ sơ</th><th>Độ dài tên miền</th><th>Độ tương đồng</th><th>Nhãn gốc</th></tr></thead><tbody id="neighbors"></tbody></table></div>
+      </article>
+    </section>
+  </section>
+  <section id="history" hidden>
+    <div class="page-head"><h1>Lịch sử kiểm tra</h1><button class="action" id="clear"><i data-lucide="trash-2"></i>Xóa lịch sử</button></div>
+    <p>Lưu tối đa 100 kết quả trên máy này, chỉ giữ tên miền và số liệu phân tích.</p>
+    <article class="card mt-6">
+      <div id="empty" class="text-center py-10"><h3 class="justify-center">Chưa có lượt kiểm tra</h3><a class="primary mt-5" href="#scan">Kiểm tra URL</a></div>
+      <div id="records" class="overflow-x-auto">
+        <table><thead><tr><th>Tên miền</th><th>Thời gian</th><th>Điểm tên miền</th><th>Trang chủ</th><th>Đường dẫn</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </article>
+  </section>
+  <section id="study" hidden>
+    <div class="page-head"><h1>Kết quả thực nghiệm</h1></div>
+    <article id="scopes" class="card mb-5" hidden>
+      <h3><i data-lucide="chart-column"></i>Trang chủ và đường dẫn</h3>
+      <p id="scope-intro"></p>
+      <div class="overflow-x-auto"><table><thead><tr><th>Mô hình</th><th>Kiểm thử</th><th>F1 nhị phân</th><th>Hợp pháp xếp cao</th><th>Giả mạo xếp thấp</th><th>Kiểm tra thêm</th></tr></thead><tbody id="scope-rows"></tbody></table></div>
+      <p>Hai phiên bản dùng cùng tập kiểm thử. Tên miền phụ là một nhóm trong tập trang chủ. Đường dẫn chỉ xét các nguồn có cả hai nhãn. F1 dùng một ngưỡng riêng, ba cột cuối dùng hai ngưỡng hiển thị.</p>
+      <p class="text-amber-800">Trong nhóm tên miền gốc Top 10.000 Tranco có nhãn trang chủ, mô hình xếp thấp 320/323 trang hợp pháp và 7/8 trang mang nhãn giả mạo. Mẫu giả mạo rất nhỏ. Độ phổ biến không xác nhận trang an toàn.</p>
+    </article>
+    <details class="mb-5" id="prior-studies"><summary class="cursor-pointer font-semibold mb-3">Kết quả các phiên bản trước</summary>
+    <p id="training"></p>
+    <div class="stats" id="stats"></div>
+    <article id="infra" class="card mb-5" hidden>
+      <h3><i data-lucide="flask-conical"></i>Thử nghiệm dữ liệu 2026</h3>
+      <p id="infra-summary"></p>
+      <div class="overflow-x-auto"><table><thead><tr><th>Mô hình</th><th>PhiUSIIL</th><th>Kaggle cũ</th><th>Mendeley</th><th>Kaggle 2026</th></tr></thead><tbody id="infra-results"></tbody></table></div>
+      <p id="infra-matched"></p>
+      <p id="infra-ssl"></p>
+    </article>
+    <article id="external" class="card mb-5" hidden>
+      <h3><i data-lucide="chart-column"></i>So sánh mô hình tên miền trên ba tập kiểm thử</h3>
+      <p>F1 dùng một ngưỡng phân loại. Ba cột cuối dùng hai ngưỡng của ứng dụng. Mỗi cặp số so sánh bản trước và bản hiện tại.</p>
+      <div class="overflow-x-auto"><table><thead><tr><th>Nguồn</th><th>Số mẫu</th><th>F1 trước</th><th>F1 hiện tại</th><th>Hợp pháp bị xếp cao</th><th>Giả mạo bị xếp thấp</th><th>Cần kiểm tra thêm</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+      <p id="comparison-note"></p>
+    </article>
+    <article class="card"><h3><i data-lucide="chart-column"></i>Hiệu quả phân loại trên PhiUSIIL</h3>
+      <div class="overflow-x-auto"><table><thead><tr><th>Đầu vào</th><th>Ngưỡng / 100</th><th>Precision</th><th>Recall</th><th>F1</th><th>Báo nhầm</th><th>Bỏ sót</th></tr></thead><tbody id="models"></tbody></table></div>
+      <p id="diff"></p>
+    </article>
+    <article class="card mt-5"><h3><i data-lucide="scan-line"></i>Kết quả khi nhập lại URL gốc</h3>
+      <p id="bounds"></p><p id="coverage"></p>
+      <div class="overflow-x-auto"><table><thead><tr><th>Kết luận của ứng dụng</th><th>Số URL</th><th>Nhãn hợp pháp</th><th>Nhãn giả mạo</th></tr></thead><tbody id="combined"></tbody></table></div>
+      <p id="missed"></p>
+    </article>
+    </details>
+    <article class="card mt-5"><h3><i data-lucide="flask-conical"></i>Thử cùng tên miền với hai đường dẫn</h3>
+      <p>Trang chủ và đường dẫn có hai điểm độc lập. Phần sau dấu # được bỏ qua. Ứng dụng không đọc nội dung trang.</p>
+      <div class="flex flex-wrap gap-3 mt-5"><button class="secondary" id="test-home">Thử trang chủ</button><button class="secondary" id="test-path">Thử thêm /docs</button></div>
+      <p>Bản demo tính lại đặc trưng từ chuỗi URL chuẩn hóa. Báo cáo nghiên cứu ban đầu dùng các cột do UCI tính sẵn.</p>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><i data-lucide="lock-keyhole"></i>Phân tích cục bộ · Kết quả chỉ mang tính tham khảo</footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="Đóng"><i data-lucide="x"></i></button></div><div id="contents"></div></dialog>
+<dialog id="confirm" role="alertdialog" aria-labelledby="clear-title" aria-describedby="clear-info">
+  <h2 id="clear-title">Xóa toàn bộ lịch sử?</h2><p id="clear-info">Các kết quả đã lưu trên máy này sẽ bị xóa vĩnh viễn.</p>
+  <div class="flex gap-3 justify-end mt-6"><button class="secondary" id="cancel" autofocus>Hủy</button><button class="primary bg-red-700" id="erase">Xóa lịch sử</button></div>
+</dialog>
+</body></html>

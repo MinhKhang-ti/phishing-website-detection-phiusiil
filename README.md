@@ -1,54 +1,60 @@
-# Phishing Website Detection — Data Science Project
+# Phishing Website Detection Using Machine Learning: An Analysis of Data Leakage and Collection Bias
+
+**Bản nộp ngày 18/12/2026** · [Đánh giá cuối kỳ](reports/release_review.md) · [Báo cáo](reports/final_report.md) · [Slide PowerPoint](reports/PhishLens.pptx) · [Slide PDF](reports/PhishLens.pdf)
+
+## Trình diễn PhishLens
+
+Mở [PhishLens.cmd](PhishLens.cmd) trên máy đã chuẩn bị. [Hướng dẫn trình diễn và cài đặt](DEMO.md) · [Số liệu của bản demo](reports/logs/scope_study.json).
+
+Một ô nhập URL, hai điểm độc lập. Tập học có 224.698 trang chủ, trong đó 49.136 tên miền phụ dùng để huấn luyện bộ phân loại riêng. Mô hình đường dẫn dùng 18 đặc trưng tính trong trình duyệt và học từ 187.977 liên kết. Lịch sử trên máy chỉ lưu tên miền và số liệu. [Đánh giá theo nhóm tên miền](reports/scope_study.md) · [So sánh nhóm phổ biến](reports/popular_domains_scoped.csv).
 
 Đồ án phân tích dữ liệu và xây dựng mô hình phát hiện website giả mạo (Phishing Website Detection) sử dụng **PhiUSIIL Phishing URL Dataset** (UCI Machine Learning Repository, ID 967, License CC BY 4.0).
 
-## Điểm nổi bật về phương pháp khoa học
-* **Kiểm định và xử lý Data Leakage & Collection Bias:** Chứng minh bằng số liệu thực tế vấn đề của `URLSimilarityIndex`, `FILENAME`, chuẩn hóa `https://www.` ở 100% lớp Legitimate, và `76.78%` trang Phishing có `LineOfCode < 102`.
-* **Chia dữ liệu theo Domain (`eTLD+1`):** Sử dụng `StratifiedGroupKFold(n_splits=7)` để đảm bảo không có tên miền gốc nào xuất hiện đồng thời ở Train, Validation và Test.
-* **Đối chứng 2 nhánh mô hình:** Track A (`46` Clean Core features) vs Track B (`19` URL-Only Debiased features, không phụ thuộc HTML crawl bias).
-* **Error Analysis thực nghiệm:** Chứng minh `87.76%` ca Phishing bị bỏ sót (`FN`) trên Track B thuộc nhóm trang chủ `https://www.<domain-giả-mạo>`.
+### Thử nghiệm năm 2026
 
-## Cấu trúc thư mục
+Mở **So sánh với bản thử nghiệm 2026** sau mỗi lần nhập để xem điểm của mô hình học từ 357.756 mẫu cũ và mới. Xem [thực nghiệm tuổi miền, DNS, thứ hạng và SSL](reports/infrastructure_study.md) để tái lập và đọc giới hạn về dữ liệu thiếu.
 
-```text
-BookDataScience/
-├── data/
-│   ├── raw/                  # Dữ liệu gốc tải từ UCI (không chỉnh sửa)
-│   └── processed/            # train.csv, val.csv, test.csv chia theo eTLD+1
-├── notebooks/
-│   ├── 01_eda_and_data_audit.ipynb
-│   └── 02_preprocessing_modeling_and_evaluation.ipynb
-├── src/
-│   ├── download_data.py                   # Phase 0: Tải & kiểm tra SHA-256 dataset UCI
-│   ├── phase1_audit.py                    # Phase 1: Kiểm định chất lượng dữ liệu gốc
-│   ├── phase2_eda.py                      # Phase 2: EDA & sinh biểu đồ fig01-fig06
-│   ├── generate_rule_heatmaps.py          # Phase 4b: Heatmap chuẩn hóa theo quy tắc cố định
-│   ├── phase3_cleaning_split.py           # Phase 3: Làm sạch, đổi nhãn & chia eTLD+1
-│   ├── phase4_feature_selection.py        # Phase 4: Phân tích biến & ablation trên Val
-│   ├── phase5_modeling.py                 # Phase 5: Huấn luyện, tuning & chọn ngưỡng trên Val
-│   └── phase6_evaluation_error_analysis.py # Phase 6: Đánh giá Test & Error Analysis
-├── reports/
-│   ├── figures/                           # 12 biểu đồ PNG chất lượng cao
-│   ├── logs/                              # Log JSON cho từng phase
-│   ├── phase1_data_quality_audit.md
-│   ├── phase2_eda_report.md
-│   ├── phase3_cleaning_report.md
-│   ├── phase4_feature_selection_report.md
-│   ├── phase5_model_report.md
-│   ├── phase6_evaluation_report.md
-│   ├── final_report.md                    # Báo cáo tổng kết cuối cùng (Phase 7)
-│   └── decision_log.md                    # Nhật ký toàn bộ quyết định kỹ thuật
-├── models/
-│   ├── phase3_preprocessor.joblib
-│   └── phase5_models.joblib
-├── docs/
-├── requirements.txt
-└── README.md
+## Kết quả chính
+
+Mô hình 19 biến đạt recall 99,65% trên 13.850 URL giả mạo trong tập test. Khi chỉ xét 119 URL giả mạo có cùng định dạng trang chủ với lớp hợp pháp, recall còn **63,87%**. Quy tắc chỉ nhìn định dạng đã đạt F1 99,57% toàn tập. Vì vậy nhóm dùng thêm các phép đối chứng về trùng tên miền, nguồn tạo biến và thiên lệch thu thập.
+
+[Đọc báo cáo](reports/final_report.md) · [Thực hành SQLite và gợi ý](notebooks/03_sql_bias_and_recommendations.ipynb) · [Xem số liệu](reports/logs/phase8_bias_study.json)
+
+![Kết quả đối chứng](reports/figures/fig12_bias_study.png)
+
+## Chạy nhanh phần nghiên cứu mới
+
+Nếu đã giải nén gói nộp, dùng [DEMO.md](DEMO.md) để chạy ngay sau khi cài thư viện. Bản nộp chứa cơ sở nghiên cứu SQLite để mở notebook 03. Hai notebook đầu cần dữ liệu gốc hoặc các nhật ký đã lưu. Các lệnh dưới đây dành cho việc tái lập thí nghiệm PhiUSIIL.
+
+Từ thư mục chứa README, dùng Python 3.13 và scikit-learn 1.8.0. Bản 1.7.2 tạo tập test 36.044 dòng với cùng seed nên không thể dùng để so trực tiếp. Với môi trường mới, chạy các lệnh dưới đây. Hai log tham chiếu Phase 4 và Phase 6 đã có trong kho.
+
+```bash
+python -m pip install -r requirements.txt
+python src/download_data.py
+python src/phase3_cleaning_split.py
+python src/phase8_bias_study.py
+python src/case_recommendations.py --query-id 170345
+python -m unittest discover -s tests -p test_study.py
 ```
+
+Nếu đã có dữ liệu gốc và ba tập đúng kích thước, có thể bắt đầu từ Phase 8. Chương trình dựng lại `data/processed/phiusiil.sqlite` từ [lược đồ](sql/schema.sql), chạy [phân tích thiên lệch](sql/bias.sql), [so sánh kết quả](sql/metrics.sql), [kiểm tra ngưỡng](sql/fixed_threshold.sql) và [đánh giá gợi ý](sql/recommendations.sql). SQLite đi kèm Python. Database và CSV được tạo cục bộ, không đưa lên Git. Notebook 03 có kết quả lưu sẵn, cần tạo database để chạy lại.
+
+Chương 6 dùng cosine trên 17 biến URL để gợi ý năm hồ sơ train thuộc năm tên miền khác nhau cho mỗi hồ sơ validation đã chọn. Dùng `SELECT DISTINCT query_id FROM recommendations ORDER BY query_id;` để xem các ID hỗ trợ. Tránh truy cập các địa chỉ trong dữ liệu gốc.
+
+## Thành phần của bản nộp
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `src/`, `sql/`, `notebooks/` | Mã nguồn, truy vấn và ba notebook đã lưu kết quả |
+| `reports/` | Báo cáo, slide, hình, bảng so sánh và nhật ký |
+| `data/processed/phiusiil.sqlite` | Dữ liệu phân tích SQL |
+| `data/processed/tranco_*.sqlite` | Hai bảng xếp hạng dùng ngoại tuyến |
+| `models/` | Các mô hình cần để chạy demo |
+| `web/`, `tests/` | Giao diện và kiểm thử |
 
 ## Hướng dẫn cài đặt và tái lập toàn bộ pipeline
 
-1. Cài đặt các thư viện cần thiết (Python 3.13+):
+1. Cài đặt các thư viện cần thiết (Python 3.13):
    ```bash
    pip install -r requirements.txt
    ```
@@ -62,8 +68,21 @@ BookDataScience/
    python src/generate_rule_heatmaps.py
    python src/phase5_modeling.py
    python src/phase6_evaluation_error_analysis.py
+   python src/phase8_bias_study.py
    ```
-3. Mở các notebook trong `notebooks/` bằng JupyterLab để xem trực tiếp bảng biểu và hình ảnh:
+3. Làm theo mục dựng từ mã nguồn trong [DEMO.md](DEMO.md) để tái tạo các tập bổ sung, hai mô hình độc lập và giao diện. Khi đã có dữ liệu Phase 3, bỏ qua hai lệnh đầu của mục đó. Sau khi dựng đầy đủ có thể chạy các lệnh sau.
+
+   ```bash
+   python -m unittest discover -s tests -v
+   npm --prefix web test
+   python src/build_final_presentation.py
+   python web/package_demo.py
+   python web/package_final.py
+   ```
+
+   Kiểm thử giao diện cần Chrome. `build_final_presentation.py` tạo PowerPoint, bản PDF đi kèm là bản trình chiếu dự phòng. Gói chạy nhanh và gói nộp đã có giao diện dựng sẵn, không cần cài Node.js để chạy ứng dụng.
+
+4. Mở các notebook trong `notebooks/` bằng JupyterLab để xem trực tiếp bảng biểu và hình ảnh:
    ```bash
    jupyter lab
    ```

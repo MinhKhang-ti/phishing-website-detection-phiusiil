@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" fill="none">
+ <defs>
+  <pattern id="net" width="28" height="28" patternUnits="userSpaceOnUse">
+   <path d="M28 0H0V28" stroke="#60a5fa" stroke-opacity=".17"/>
+   <circle r="1.2" fill="#60a5fa" fill-opacity=".5"/>
+  </pattern>
+  <path id="plate" d="M238 49C265 66 300 73 324 76L324 139Q324 203 238 251Q152 203 152 139V76C184 72 213 64 238 49Z"/>
+  <g id="node"><circle r="8" fill="#2563eb" fill-opacity=".32"/><circle r="3.5" fill="#7dd3fc"/><circle r="1.7" fill="white"/></g>
+  <g id="trace" stroke="#3b82f6" stroke-opacity=".58">
+   <path d="M-12 92H63L98 127H158M-4 204H50L98 156H170M105 -9V39L157 91M36 272L68 240H122L167 195"/>
+   <path d="M15 18L47 50H79L133 104H170M75 172H6M112 306V267L168 211"/>
+  </g>
+ </defs>
+ <path d="M20 0H440V300H20Z" fill="url(#net)"/>
+ <g transform="translate(238 150)">
+  <circle r="146" stroke="#3b82f6" stroke-opacity=".33"/>
+  <circle r="136" stroke="#60a5fa" stroke-dasharray="1 7" stroke-width="4" opacity=".5"/>
+  <circle r="122" stroke="#60a5fa" stroke-opacity=".45" fill="#1d4ed8" fill-opacity=".14"/>
+  <circle r="110" stroke="#3b82f6" stroke-dasharray="5 8" stroke-opacity=".6"/>
+  <path d="M-146 0a146 146 0 0 1 36-96M62 132a146 146 0 0 0 76-84" stroke="#60a5fa" stroke-width="2"/>
+ </g>
+ <use href="#trace"/><use href="#trace" transform="translate(477 300) rotate(180)"/>
+ <use href="#node" x="63" y="92"/><use href="#node" x="98" y="156"/><use href="#node" x="105" y="39"/>
+ <use href="#node" x="121" y="240"/><use href="#node" x="349" y="55"/><use href="#node" x="384" y="150"/><use href="#node" x="372" y="261"/>
+ <g transform="translate(15 0) skewX(-5)">
+  <use href="#plate" fill="#0c338c" stroke="#2563eb" stroke-width="3" x="8" y="4"/>
+  <use href="#plate" fill="#2160e9" stroke="#93c5fd" stroke-width="3"/>
+  <path d="M238 51V249Q152 203 153 139V77C184 73 213 65 238 51Z" fill="#357ff5"/>
+  <use href="#plate" transform="translate(238 150) scale(.87) translate(-238 -150)" stroke="#bfdbfe" stroke-opacity=".62" stroke-width="1.5"/>
+  <path d="m201 146 25 26 50-55" stroke="#173da7" stroke-opacity=".6" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" transform="translate(2 5)"/>
+  <path d="m201 146 25 26 50-55" stroke="#eff6ff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+</svg>

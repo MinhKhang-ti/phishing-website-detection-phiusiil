@@ -12,7 +12,7 @@
 | Thao tác | Số lượng tác động | Lý do khoa học |
 | :--- | :--- | :--- |
 | **Chuẩn hóa nhãn `target`** | `235,795` dòng | Đổi quy ước UCI (`label=0` Phishing, `label=1` Legitimate) thành **`target=1` (Phishing)** và **`target=0` (Legitimate)** để Precision, Recall, F1, PR-AUC đo đúng khả năng phát hiện lớp mục tiêu Phishing. |
-| **Loại bỏ URL xung đột nhãn** | **`-86` dòng** (`43` URL chuẩn hóa) | Các cặp cùng tên miền (ví dụ `http://www.1x.com` vs `https://www.1x.com`, `adgf.am`, `airlinemeals.net`) vừa bị gán `0` vừa bị gán `1` (thường do bản `http://` crawl lỗi 2–9 dòng bị gắn nhãn Phishing, bản `https://` bị gắn nhãn Legitimate). Loại bỏ hoàn toàn để tránh mâu thuẫn ground truth. |
+| **Loại URL có nhãn xung đột** | **−86 dòng (43 khóa)** | Một khóa URL sau chuẩn hóa xuất hiện với cả hai nhãn. Loại toàn bộ các dòng đó trước khi gộp bản ghi trùng nhãn. |
 | **Khử trùng lặp URL chuẩn hóa cùng lớp** | **`-3,962` dòng** | Giữ 1 bản đại diện (`keep='first'`) sau khi chuẩn hóa URL (bỏ scheme `http/https`, `www.`, `/` cuối) để tránh cùng một URL xuất hiện lặp lại gây sai lệch trọng số huấn luyện và đánh giá. |
 | **Loại cột định danh / văn bản thô** | `FILENAME`, `URL`, `Domain`, `TLD`, `Title`, `label` | `FILENAME` có leakage theo nguồn thu thập; `URL`, `Domain` là định danh; `Title` có lỗi encoding mojibake; `TLD` có 695 mức (đã có `TLDLength` và `TLDLegitimateProb`, tránh one-hot phình chiều hoặc học thuộc TLD ngách). Biến `url_norm` và `etld1` chỉ giữ làm **metadata chia tập**, không đưa vào ma trận features. |
 
@@ -21,7 +21,7 @@
 ---
 
 ## 2. Chia dữ liệu theo Domain (`eTLD+1` Group-Aware Split)
-Sử dụng `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)` gom nhóm theo `etld1` để đảm bảo **mọi URL cùng `eTLD+1` (kể cả `web.app`, `firebaseapp.com`, `repl.co`...) chỉ nằm trong đúng 1 tập**:
+Sử dụng `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)` gom nhóm theo khóa `etld1` xấp xỉ để đảm bảo **mọi URL cùng `eTLD+1` (kể cả `web.app`, `firebaseapp.com`, `repl.co`...) chỉ nằm trong đúng 1 tập**:
 
 | Tập dữ liệu | Số dòng | Phishing (`target=1`) | Legitimate (`target=0`) | Tỷ lệ Phishing | Số `eTLD+1` duy nhất |
 | :--- | :---: | :---: | :---: | :---: | :---: |

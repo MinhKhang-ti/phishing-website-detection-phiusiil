@@ -8,9 +8,9 @@
 
 ## 1. Phân phối lớp & Dấu hiệu Collection Bias (`fig01_class_and_collection_bias.png`)
 * **Tỷ lệ lớp:** Dataset tương đối cân bằng: `134,850` Legitimate (`57.19%`) và `100,945` Phishing (`42.81%`).
-* **Bất nhất kỹ thuật ở `IsHTTPS`:** Có `493` dòng mà chuỗi `URL` bắt đầu bằng `http://` nhưng cột `IsHTTPS == 1` (và `0` dòng ngược lại), cho thấy có thể một số URL `http://` đã tự redirect sang `https://` khi crawl hoặc có sai lệch trích xuất.
+* **Đối chiếu IsHTTPS.** Có 493 URL HTTP bị đánh dấu HTTPS. Cả 493 chứa chữ https ở phía sau, trong đó 305 chứa chuỗi https:// trong phần truy vấn. Không có trường hợp ngược lại. Dữ liệu không cho biết nguyên nhân sai lệch.
 * **Collection & Leakage Artifacts rõ rệt:**
-  * `100.0%` URL Legitimate bắt đầu bằng `https://www.` (so với `2.4%` ở nhóm Phishing bắt đầu chính xác bằng `https://www.` — hoặc `41.36%` có `www.` nếu tính cả `http://www.`), `0.0%` có URL path (`27.2%` ở Phishing), `100.0%` có `IsHTTPS == 1` (`49.2%` ở Phishing).
+  * Cả 134.850 URL hợp lệ đều là trang chủ HTTPS có www. Trong nhóm phishing, 2.449 URL (2,43%) bắt đầu bằng https://www. và 1.038 (1,03%) thỏa định dạng trang chủ. Cột IsHTTPS đánh dấu 49.689 trường hợp (49,22%), trong khi 49.196 URL (48,74%) có giao thức HTTPS thực tế.
   * `100.0%` Legitimate có `URLSimilarityIndex == 100.0` (so với `0.8%` ở Phishing).
   * `31.2%` Phishing có `LineOfCode <= 5` (`26.1%` bằng đúng `2`), trong khi `100.0%` Legitimate có `LineOfCode >= 102`.
 
@@ -25,22 +25,22 @@
 ---
 
 ## 3. Kiểm chứng giả thuyết "Trang chết / tối giản" trong nội dung HTML (`fig03_html_content_and_live_subset.png`)
-Để kiểm tra xem sức mạnh phân biệt của các biến HTML có phải hoàn toàn do các trang Phishing chết/lỗi (`LineOfCode < 102`) hay không, tôi đối chiếu toàn bộ tập (`N = 235,795`) với **tập con các trang có `LineOfCode >= 102`** (giữ toàn bộ `134,850` Legitimate và `23,437` / `100,945` = **`23.22%`** Phishing):
+Đối chiếu toàn bộ 235.795 bản ghi với tập có ít nhất 102 dòng HTML, gồm 134.850 mẫu hợp lệ và 23.437 mẫu phishing (23,22% số mẫu phishing).
 
-* **Những biến bị sụp đổ mạnh khi lọc trang sống (`LineOfCode >= 102`):**
+* **Biến có AUC giảm khi giới hạn theo số dòng HTML**
   * `LargestLineLength`: AUC giảm từ `0.8163` xuống **`0.5201`** (gần như ngẫu nhiên).
-  * `IsHTTPS`: AUC giảm từ `0.7539` xuống **`0.5795`** (cho thấy đa số trang phishing dùng `http://` nằm ở nhóm ít mã nguồn/chết).
+  * `IsHTTPS` giảm từ 0,7539 xuống 0,5795.
   * `IsResponsive`: AUC giảm từ `0.7685` xuống **`0.5808`**.
   * `HasTitle`: AUC giảm từ `0.6606` xuống **`0.5182`**.
 * **Những biến vẫn giữ mức phân tách cao trên tập `LineOfCode >= 102`:**
   * `NoOfSelfRef` (AUC `0.9708`), `NoOfExternalRef` (`0.9666`), `LineOfCode` (`0.9580`), `NoOfImage` (`0.9357`), `NoOfJS` (`0.9234`), `NoOfCSS` (`0.9008`), `HasSocialNet` (`0.8910`), `HasDescription` (`0.8361`), `HasCopyrightInfo` (`0.8258`).
-  * Tuy nhiên, cần lưu ý nguyên nhân gốc vẫn có thể xuất phát từ **page-type bias** (Legitimate là trang chủ doanh nghiệp/tổ chức đầy đủ footer mạng xã hội, bản quyền, menu điều hướng tự tham chiếu; còn Phishing là trang đích/đăng nhập đơn giản dù còn sống!).
-  * Đáng chú ý: `HasPasswordField` ở nhóm Phishing sống (`18.9%`) cao hơn Legitimate (`13.9%`), dù trên toàn tập bị che khuất bởi các trang phishing chết (`5.4%`).
+  * Một khả năng cần kiểm tra thêm là khác biệt giữa trang chủ và trang con.
+  * Trong nhóm có ít nhất 102 dòng, tỷ lệ có trường mật khẩu là 18,9% ở mẫu phishing và 13,9% ở mẫu hợp lệ. Trên toàn bộ mẫu phishing, tỷ lệ này là 5,4%.
 
 ---
 
 ## 4. Đặc trưng dẫn xuất & Leakage (`fig04_leakage_and_derived_features.png`)
-* `URLSimilarityIndex`: Toàn bộ `134,850` mẫu Legitimate đều đạt chính xác `100.0`, xác nhận lại bằng chứng **target leakage** (single-feature AUC = `0.9961` toàn tập, `0.9995` trên tập sống). Bắt buộc loại bỏ ở Phase 3–4.
+* Chỉ số URLSimilarityIndex bằng 100 ở cả 134.850 bản ghi hợp lệ. AUC một biến đạt 0,9961. Nhóm loại chỉ số khỏi hai nhánh chính do chưa xác định được nguồn tham chiếu.
 * `URLTitleMatchScore` và `DomainTitleMatchScore`: Hợp pháp đạt median `100.0` (do trang chủ thường khớp tên miền với `<title>`), Phishing có median `0.0` nhưng có phần đuôi đạt `100.0` (single-feature AUC = `0.7707` và `0.7923`).
 * `TLDLegitimateProb`: Chỉ tách nhẹ ở các TLD hiếm (`0.6089`), vì cả hai lớp đều dùng nhiều `.com` (`0.5229`).
 
